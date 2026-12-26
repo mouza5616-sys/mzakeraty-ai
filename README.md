@@ -4,7 +4,7 @@ An AI-powered learning app that helps students solve questions, understand lesso
 
 Built with **Expo + React Native + TypeScript** on the frontend and an **Express** backend that streams AI responses from **OpenAI** (via Replit AI Integrations).
 
-> **Note:** The previously published live demo is currently unavailable. Run the project locally using the instructions below.
+> **Web version (live):** An Arabic RTL web version that runs fully in the browser — step-by-step question solving, lesson explanations, auto-generated quizzes from a built-in question bank, flashcards, and a study-plan generator — is in [`web/`](web/index.html). Open it via GitHub Pages: https://mouza5616-sys.github.io/mzakeraty-ai/web/ (enable Pages once in repo Settings → Pages → Deploy from branch `main`, folder `/ (root)`). It works without API keys; users can optionally add their own OpenAI key in Settings (stored only in their browser) for real GPT solving. The original Expo app's previously published demo remains unavailable; run it locally using the instructions below.
 
 ---
 

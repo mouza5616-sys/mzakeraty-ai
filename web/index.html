@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src https://api.openai.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
 <title>مذاكرتي AI — نسخة الويب</title>
 <meta name="description" content="مذاكرتي AI: حل أسئلة خطوة بخطوة، شرح دروس، اختبارات وبطاقات مراجعة وخطة مذاكرة بالعربي.">
 <style>
@@ -116,6 +118,7 @@ footer{text-align:center;color:var(--mut);padding:24px;font-size:14px}
 <footer>مذاكرتي AI — نسخة ويب مفتوحة، بتشتغل على موبايلك والكمبيوتر من غير تثبيت.</footer>
 
 <script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BANK={
 "رياضيات":[
 ["ما ناتج 7 × 8؟",["54","56","64","48"],1,"7×8=56"],
@@ -288,7 +291,7 @@ function plan(){
  let html="<table><tr><th>اليوم</th><th>الجلسات</th></tr>";
  for(let d=0;d<days;d++){
   const cells=[];
-  for(let s=0;s<sessions;s++)cells.push(list[(d*sessions+s)%list.length]);
+  for(let s=0;s<sessions;s++)cells.push(esc(list[(d*sessions+s)%list.length]));
   html+=`<tr><td>${names[d]}</td><td>${cells.join(" ← ")}</td></tr>`;
  }
  html+="</table><div class='out'>قاعدة كل جلسة: أول 10 دقائق تسميع من غير ما تبص، ثم درس جديد، وآخر نص ساعة حل أسئلة. اكتب غلطاتك في كراسة أخطاء وراجعها آخر الأسبوع. خذ راحة 10 دقائق بين كل جلسة والتانية.</div>";
